@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Follow Bazar BD — ফেসবুক, ইনস্টাগ্রাম, টিকটক ও ইউটিউব ফলোয়ার, মনিটাইজেশন ও ভিউ সার্ভিস। সরাসরি WhatsApp-এ অর্ডার করুন।">
+<link rel="icon" href="data:,">
+<title>Follow Bazar BD — ফলোয়ার ও মনিটাইজেশন সার্ভিস</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f3f7f4; --card:#ffffff; --card2:#eef6f0; --ink:#0b2118; --muted:#5a7267;
+  --line:#dce9df; --green:#079455; --green-d:#056b3e; --wa:#1faa55; --gold:#c98a00; --gold-bg:#fff6dd;
+  --hero1:#06251a; --hero2:#0a4a30; --shadow:0 10px 30px rgba(6,60,38,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#06120d;--card:#0d2018;--card2:#122a1f;--ink:#eef8f1;--muted:#a7c2b2;--line:#1d3a2b;--green:#25c26e;--gold:#f2b83b;--gold-bg:#2a2110;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.55;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+h1,h2,h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;line-height:1.2;margin:0}
+a{color:inherit}
+button,input{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo .logo-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--green),#0a4a30);color:#fff;display:grid;place-items:center;font-family:"Baloo Da 2";font-weight:800;font-size:18px}
+.logo b{font-family:"Baloo Da 2";font-size:19px;display:block;line-height:1.1}
+.logo span{font-size:12px;color:var(--muted)}
+.head-wa{display:inline-flex;align-items:center;gap:7px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;min-height:40px}
+.head-wa svg{width:18px;height:18px;fill:#fff}
+
+/* hero */
+.hero{background:radial-gradient(700px 380px at 85% -10%,rgba(37,194,110,.45),transparent 60%),linear-gradient(150deg,var(--hero1),var(--hero2));color:#fff;padding:44px 0 38px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(32px,7vw,54px);margin:16px 0 10px}
+.hero h1 em{font-style:normal;color:#5eeaa0}
+.hero p{max-width:640px;color:#d7efe0;font-size:17px;margin:0 0 22px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:700;border-radius:14px;padding:13px 22px;min-height:48px;font-size:16px}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa svg{width:20px;height:20px;fill:#fff}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:#cdeeda;font-size:15px;font-weight:600}
+.trust span::before{content:"✓ ";color:#5eeaa0;font-weight:800}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-22px auto 0;position:relative}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.step i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--card2);color:var(--green);font-style:normal;font-weight:800;font-family:"Baloo Da 2";margin-bottom:8px}
+.step b{display:block;font-size:16px}
+.step p{margin:2px 0 0;color:var(--muted);font-size:14px}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.step{display:flex;gap:12px;align-items:flex-start}.step i{flex:none;margin:0}}
+
+/* filters */
+section{padding:38px 0 6px}
+.sec-head h2{font-size:clamp(24px,5vw,34px)}
+.sec-head p{color:var(--muted);margin:6px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;min-height:42px;cursor:pointer;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.search{width:100%;margin-top:12px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);min-height:48px}
+.search:focus{outline:2px solid var(--green);outline-offset:1px}
+
+/* packages */
+.cat{margin-top:30px}
+.cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cat-head h3{font-size:22px}
+.cat-head .tag{font-size:13px;font-weight:700;color:var(--green);background:var(--card2);padding:2px 12px;border-radius:999px}
+.cat-note{color:var(--muted);font-size:14.5px;margin:6px 0 0;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px}
+.pkg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pkg.hot{border-color:var(--gold);background:linear-gradient(180deg,var(--gold-bg),var(--card) 70%)}
+.pkg .hot-tag{align-self:flex-start;font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.pkg h4{margin:0;font-size:17px;line-height:1.35;font-weight:700}
+.pkg .sub{color:var(--muted);font-size:14px;margin:0}
+.pkg .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.price{font-family:"Baloo Da 2";font-size:22px;font-weight:800;color:var(--green);white-space:nowrap}
+.price small{font-size:14px;color:var(--muted);font-weight:600}
+.order-btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
+.order-btn:active{transform:scale(.97)}
+.empty{display:none;text-align:center;color:var(--muted);padding:36px 0;font-size:16px}
+
+/* payment + office */
+.pay-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:18px}
+@media(max-width:720px){.pay-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.panel h3{font-size:20px;margin-bottom:8px}
+.panel p{color:var(--muted);margin:6px 0}
+.bkash{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fdf0f6;border:1px solid #f5c6dd;border-radius:16px;padding:14px 16px;margin:14px 0}
+@media (prefers-color-scheme:dark){.bkash{background:#2a1220;border-color:#57263f}}
+.bkash .b-logo{background:#e2136e;color:#fff;font-family:"Baloo Da 2";font-weight:800;border-radius:10px;padding:6px 12px}
+.bkash .num{font-size:24px;font-weight:800;letter-spacing:.04em;font-family:"Baloo Da 2"}
+.copy-btn{margin-left:auto;background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:9px 16px;min-height:42px;font-weight:700;cursor:pointer}
+.pay-steps{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.pay-steps li{margin:4px 0}
+.pay-steps b{color:var(--ink)}
+
+/* bkash steps */
+.bkash-steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:bk}
+.bkash-steps li{position:relative;padding:0 0 14px 46px;color:var(--muted)}
+.bkash-steps li::before{counter-increment:bk;content:counter(bk);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:#e2136e;color:#fff;display:grid;place-items:center;font-weight:800;font-family:"Baloo Da 2"}
+.bkash-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:#f5c6dd}
+@media (prefers-color-scheme:dark){.bkash-steps li:not(:last-child)::after{background:#57263f}}
+.bkash-steps b{color:var(--ink);display:block}
+.pay-amount{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--gold-bg);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;margin-top:6px}
+.pay-amount span{font-weight:700}
+.pay-amount strong{font-family:"Baloo Da 2";font-size:24px;color:var(--green)}
+.bkash-warn{background:#fdf0f6;border:1px solid #f5c6dd;border-radius:12px;padding:10px 14px;margin-top:14px;color:var(--ink)!important;font-size:14.5px}
+@media (prefers-color-scheme:dark){.bkash-warn{background:#2a1220;border-color:#57263f}}
+.sheet .bkash-box{background:#fdf0f6;border:1px solid #f5c6dd;border-radius:16px;padding:16px;margin-top:18px}
+@media (prefers-color-scheme:dark){.sheet .bkash-box{background:#2a1220;border-color:#57263f}}
+.sheet .bkash-box h4{margin:0 0 4px;font-size:17px}
+.sheet .bkash-box .bkash{margin:10px 0}
+.sheet .bkash-box ol{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+.sheet .bkash-box ol b{color:var(--ink)}
+.sheet .pay-amount{margin-top:10px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+details p{color:var(--muted);margin:0 0 16px}
+
+footer{margin-top:44px;background:var(--hero1);color:#cdeeda;padding:34px 0 30px}
+footer h3{color:#fff;font-size:22px}
+footer a{color:#5eeaa0;font-weight:700}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:14px}
+.foot-grid p{margin:4px 0}
+.copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:24px;padding-top:16px;font-size:14px;color:#9dc7ae}
+
+/* sticky bottom */
+.bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.bottom-bar .inner{max-width:1080px;margin:0 auto;display:flex;gap:10px}
+.bottom-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px;min-height:50px;font-weight:800;text-decoration:none}
+.bottom-bar .b-wa{background:var(--wa);color:#fff}
+.bottom-bar .b-wa svg{width:20px;height:20px;fill:#fff}
+.bottom-bar .b-pkg{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(3,20,13,.62);display:none;align-items:flex-end;justify-content:center;padding:0}
+.overlay.open{display:flex}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:24px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:92dvh;overflow:auto}
+@media(min-width:640px){.overlay{align-items:center;padding:20px}.sheet{border-radius:24px}}
+.sheet h3{font-size:22px}
+.sheet .sel{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.sheet .sel b{font-size:16px}
+.sheet label{display:block;font-weight:700;margin:14px 0 6px}
+.sheet input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:50px}
+.sheet input:focus{outline:2px solid var(--green);outline-offset:1px}
+.hint{color:var(--muted);font-size:13.5px;margin:4px 0 0}
+.sheet label.sub{font-weight:600;font-size:14.5px;color:var(--muted);margin:12px 0 6px}
+.or-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:700;font-size:14px;margin:14px 0 2px}
+.or-divider::before,.or-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.err{color:#d92d20;font-weight:600;font-size:14px;min-height:20px;margin:10px 0 0}
+.sheet .actions{display:flex;gap:10px;margin-top:14px}
+.sheet .actions .btn-wa{flex:1;justify-content:center}
+.btn-cancel{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.x{float:right;background:var(--card2);border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:70;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+
+/* accordion (payment steps) */
+.accordion{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:2px 16px;margin-top:16px}
+.accordion>summary{list-style:none;position:relative;padding:15px 36px 15px 0;font-size:16px}
+.accordion>summary::-webkit-details-marker{display:none}
+.accordion>summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:50%;color:var(--green);font-size:19px;font-weight:800;line-height:1}
+.accordion[open]>summary::after{content:"−"}
+.accordion .bkash-steps{margin-top:4px}
+.accordion .bkash-warn{margin-bottom:16px}
+/* FAQ accordion markers */
+#faq details>summary{list-style:none;position:relative;padding-right:38px}
+#faq details>summary::-webkit-details-marker{display:none}
+#faq details>summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;background:var(--card2);border-radius:50%;color:var(--green);font-size:19px;font-weight:800;line-height:1}
+#faq details[open]>summary::after{content:"−"}
+section{scroll-margin-top:76px}
+#catalog{scroll-margin-top:76px}
+
+/* ===== Mobile: compact & organized ===== */
+@media(max-width:720px){
+  body{padding-bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wrap{padding:0 14px}
+  /* slim header */
+  .head{padding:8px 0}
+  .logo{gap:8px}
+  .logo .logo-mark{width:36px;height:36px;border-radius:10px;font-size:16px}
+  .logo b{font-size:17px}
+  .logo>span:last-child>span{display:none}
+  .head-wa{padding:8px 13px;min-height:38px;font-size:14.5px}
+  .head-wa svg{width:16px;height:16px}
+  /* compact hero */
+  .hero{padding:24px 0 22px}
+  .hero .badge{font-size:12.5px;padding:3px 11px}
+  .hero h1{font-size:29px;margin:12px 0 8px}
+  .hero p{font-size:15px;line-height:1.55;margin-bottom:16px}
+  .hero-cta{flex-direction:column-reverse;gap:8px}
+  .hero-cta .btn{width:100%;justify-content:center;min-height:52px;font-size:16px;padding:12px 16px}
+  .trust{margin-top:13px;gap:3px 16px}
+  .trust span{font-size:13.5px}
+  /* compact steps */
+  .steps{margin-top:14px;gap:8px}
+  .step{padding:12px 14px;border-radius:14px;box-shadow:none}
+  .step i{width:30px;height:30px;font-size:15px}
+  .step b{font-size:15.5px}
+  .step p{font-size:13.5px;line-height:1.5}
+  /* sections */
+  section{padding:28px 0 4px;scroll-margin-top:118px}
+  #catalog{scroll-margin-top:122px}
+  .sec-head h2{font-size:25px}
+  .sec-head p{font-size:14.5px;margin-top:4px}
+  /* sticky category filter bar */
+  .filter-bar{position:sticky;top:53px;z-index:35;margin:16px -14px 0;padding:10px 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0;padding:1px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:8px 17px;min-height:40px;font-size:15px}
+  .search{margin-top:12px;min-height:50px;font-size:16px;border-radius:12px;padding:12px 14px}
+  /* tidy single-column package list */
+  .cat{margin-top:24px}
+  .cat-head{gap:8px}
+  .cat-head h3{font-size:20px}
+  .cat-head .tag{font-size:12px;padding:2px 10px}
+  .cat-note{font-size:14px;margin-top:4px}
+  .grid{grid-template-columns:1fr;gap:8px;margin-top:10px}
+  .pkg{padding:14px 16px;border-radius:16px;gap:3px}
+  .pkg .hot-tag{font-size:11.5px}
+  .pkg h4{font-size:16.5px}
+  .pkg .row{padding-top:9px;gap:12px}
+  .price{font-size:21px}
+  .order-btn{min-height:48px;min-width:118px;padding:10px 18px;font-size:16px;border-radius:12px}
+  .empty{padding:28px 8px}
+  /* payment */
+  .pay-grid{gap:10px;margin-top:14px}
+  .panel{padding:18px 16px;border-radius:18px}
+  .panel h3{font-size:19px}
+  .panel p{font-size:14.5px}
+  .bkash{padding:12px 14px;gap:10px;margin:12px 0}
+  .bkash .num{font-size:22px}
+  .bkash .copy-btn{flex:1 1 100%;margin-left:0;min-height:46px;font-size:15.5px}
+  .pay-amount{padding:11px 14px}
+  .pay-amount span{font-size:14.5px}
+  .pay-amount strong{font-size:21px}
+  .accordion{padding:0 14px;margin-top:14px}
+  .bkash-steps li{padding:0 0 12px 42px;font-size:14.5px}
+  .bkash-steps li::before{width:29px;height:29px;font-size:14px}
+  .bkash-steps li:not(:last-child)::after{left:13.5px;top:33px}
+  /* FAQ */
+  #faq details{padding:0 16px;border-radius:14px;margin-top:8px}
+  #faq summary{padding:15px 38px 15px 0;font-size:15.5px}
+  #faq details p{font-size:14.5px;margin-bottom:15px}
+  /* footer */
+  footer{margin-top:34px;padding:28px 0 24px}
+  .foot-grid{gap:16px;margin-top:12px}
+  /* sticky bottom bar: WhatsApp dominant */
+  .bottom-bar{padding:8px 12px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 -6px 24px rgba(6,60,38,.12)}
+  .bottom-bar .inner{gap:8px}
+  .bottom-bar a{min-height:54px;border-radius:14px;font-size:16px;padding:12px 10px}
+  .bottom-bar .b-pkg{flex:.75;font-size:15px}
+  .bottom-bar .b-wa{flex:1.45}
+  /* order sheet */
+  .sheet{padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sheet h3{font-size:21px}
+  .sheet .sel{flex-wrap:wrap;padding:11px 14px}
+  .sheet label{margin:13px 0 6px;font-size:15.5px}
+  .sheet input{min-height:52px;font-size:16px;padding:12px 14px}
+  .sheet .actions{gap:8px}
+  .sheet .actions .btn{min-height:54px;padding:12px 14px;font-size:15.5px;justify-content:center}
+  .sheet .bkash-box{padding:14px}
+  .toast{bottom:92px;max-width:calc(100vw - 32px);white-space:normal;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <a class="logo" href="#top" aria-label="Follow Bazar BD">
+      <span class="logo-mark">F</span>
+      <span><b>Follow Bazar BD</b><span>ফলোয়ার • মনিটাইজেশন • ভিউ</span></span>
+    </a>
+    <a class="head-wa" href="https://wa.me/8801601123633?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Follow%20Bazar%20BD%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="badge">বাংলাদেশের বিশ্বস্ত সোশ্যাল মিডিয়া সার্ভিস</span>
+    <h1>পেজ গ্রো করুন <em>নিশ্চিন্তে,</em><br>অর্ডার করুন সরাসরি</h1>
+    <p>ফেসবুক, ইনস্টাগ্রাম, টিকটক ও ইউটিউবের ফলোয়ার, মনিটাইজেশন, ওয়াচটাইম আর ভিউ — সব প্যাকেজ এক জায়গায়। পছন্দের প্যাকেজে অর্ডার করুন, বাকিটা আমাদের দায়িত্ব।</p>
+    <div class="hero-cta">
+      <a class="btn btn-ghost" href="#packages">প্যাকেজ ও দাম দেখুন</a>
+      <a class="btn btn-wa" href="https://wa.me/8801601123633?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Follow%20Bazar%20BD%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+        WhatsApp-এ অর্ডার করুন
+      </a>
+    </div>
+    <div class="trust">
+      <span>১০০% সেফ ও লাইফটাইম গ্যারান্টিড</span>
+      <span>অর্ডার কনফার্মের পরেই দ্রুত কাজ শুরু</span>
+      <span>ঢাকায় অফিস থেকে সরাসরি সার্ভিস</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="steps" aria-label="অর্ডার করার নিয়ম">
+    <div class="step"><i>১</i><div><b>প্যাকেজ বেছে নিন</b><p>নিচের তালিকা থেকে পছন্দের প্যাকেজে “অর্ডার করুন” চাপুন।</p></div></div>
+    <div class="step"><i>২</i><div><b>bKash-এ পেমেন্ট করুন</b><p>অর্ডার ফর্মে দেখানো পরিমাণটা bKash Send Money করে TrxID অথবা যে নম্বর থেকে পাঠিয়েছেন তার শেষ চার নম্বর সংরক্ষণ করুন।</p></div></div>
+    <div class="step"><i>৩</i><div><b>শেষ চার নম্বর অথবা TrxID দিয়ে অর্ডার পাঠান</b><p>নাম, পেজ লিংক আর bKash নম্বরের শেষ চার নম্বর অথবা TrxID — যেকোনো একটা দিলেই অর্ডার WhatsApp-এ পৌঁছাবে। পেমেন্ট কনফার্ম হলেই কাজ শুরু, ১–২ ঘণ্টায় আপডেট।</p></div></div>
+  </div>
+</div>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>সব প্যাকেজ ও দাম</h2>
+      <p>প্ল্যাটফর্ম অনুযায়ী বেছে নিন, অথবা সার্চ করে সরাসরি প্যাকেজ খুঁজুন।</p>
+    </div>
+    <div class="filter-bar"><div class="filters" role="group" aria-label="প্ল্যাটফর্ম ফিল্টার">
+      <button class="chip" data-filter="all" aria-pressed="true">সব</button>
+      <button class="chip" data-filter="facebook" aria-pressed="false">ফেসবুক</button>
+      <button class="chip" data-filter="instagram" aria-pressed="false">ইনস্টাগ্রাম</button>
+      <button class="chip" data-filter="tiktok" aria-pressed="false">টিকটক</button>
+      <button class="chip" data-filter="youtube" aria-pressed="false">ইউটিউব</button>
+      <button class="chip" data-filter="combo" aria-pressed="false">কম্বো অফার</button>
+    </div></div>
+    <input class="search" id="search" type="search" placeholder="প্যাকেজ খুঁজুন — যেমন: মনিটাইজেশন, 10K, ভিউ…" aria-label="প্যাকেজ খুঁজুন">
+    <div id="catalog"></div>
+    <p class="empty" id="empty">এই নামে কোনো প্যাকেজ পাওয়া যায়নি। অন্য কিছু লিখে খুঁজুন, অথবা WhatsApp-এ জিজ্ঞেস করুন।</p>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>পেমেন্ট ও অফিস</h2>
+      <p>পেমেন্টের নিয়মটা আগেই পরিষ্কার করে জানিয়ে দিচ্ছি, যাতে কোনো দ্বিধা না থাকে।</p>
+    </div>
+    <div class="pay-grid">
+      <div class="panel">
+        <h3>bKash-এ পেমেন্ট করুন (Send Money)</h3>
+        <div class="bkash">
+          <span class="b-logo">bKash</span>
+          <span class="num">01892773889</span>
+          <button class="copy-btn copy-bkash" type="button">নম্বর কপি করুন</button>
+        </div>
+        <div class="pay-amount">
+          <span>পরিশোধের পরিমাণ</span>
+          <strong id="payAmount">প্যাকেজ বেছে নিন</strong>
+        </div>
+        <p>আমরা ডলার কিনে কাজ করে থাকি, তাই পেমেন্ট আগে নিয়ে থাকি। পেমেন্ট কনফার্ম হওয়ার পরেই কাজ শুরু হয় এবং ১–২ ঘণ্টার মধ্যে আপনাকে আপডেট দেওয়া হয়।</p>
+        <details class="accordion" id="bkashDetails">
+          <summary>bKash পেমেন্টের ধাপগুলো দেখুন</summary>
+        <ol class="bkash-steps">
+          <li><b>bKash অ্যাপ খুলুন</b>আপনার bKash অ্যাপে লগইন করুন।</li>
+          <li><b>Send Money অপশনে যান</b>“Send Money” সিলেক্ট করুন — Payment অপশন নয়।</li>
+          <li><b>নম্বর দিন: 01892773889</b>উপরের কপি বাটন দিয়ে নম্বরটা কপি করে বসান, যাতে ভুল না হয়।</li>
+          <li><b>প্যাকেজের সঠিক পরিমাণ পাঠান</b><span id="payAmountStep">আপনার বেছে নেওয়া প্যাকেজের দামটাই হুবহু Send Money করুন।</span></li>
+          <li><b>TrxID অথবা শেষ চার নম্বর সংরক্ষণ করুন</b>পেমেন্ট সফল হলে কনফার্মেশন SMS / অ্যাপে Transaction ID (TrxID) পাবেন। অর্ডার ফর্মে TrxID অথবা যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ চার নম্বর — যেকোনো একটা দিলেই হবে।</li>
+        </ol>
+        <p class="bkash-warn">পেমেন্টের পর অর্ডার ফর্মে <b>যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ চার নম্বর</b> অথবা <b>TrxID</b> — যেকোনো একটা দিন। সেটা মিলিয়ে আমরা পেমেন্ট কনফার্ম করবো, তারপরই কাজ শুরু হবে।</p>
+        </details>
+      </div>
+      <div class="panel">
+        <h3>সরাসরি অফিস থেকে সার্ভিস নিন</h3>
+        <p><b style="color:var(--ink)">অফিস:</b> মুগদা হাসপাতালের পেছনে, ঢাকা</p>
+        <p>চাইলে অফিসে এসে সরাসরি কথা বলে সার্ভিস নিতে পারবেন। অনলাইনে অর্ডার করলেও একই টিমই আপনার কাজটা করে দেবে।</p>
+        <p><b style="color:var(--ink)">WhatsApp:</b> <a href="https://wa.me/8801601123633" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">+880 1601-123633</a></p>
+        <p>যেকোনো প্রশ্ন থাকলে অর্ডারের আগেই WhatsApp-এ জিজ্ঞেস করে নিন — আমরা বুঝিয়ে বলবো কোন প্যাকেজটা আপনার পেজের জন্য ভালো হবে।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>সাধারণ জিজ্ঞাসা</h2></div>
+    <details>
+      <summary>বট ফলোয়ার আর বাংলাদেশি রিয়েল ফলোয়ারের পার্থক্য কী?</summary>
+      <p>বট ফলোয়ার শুধুমাত্র আইডি বা পেজে সংখ্যা দেখানোর জন্য — এতে লাইক, কমেন্ট বা রিচ আসবে না। বাংলাদেশি রিয়েল ফলোয়ার ১০০% আসল; এতে লাইক, কমেন্ট, শেয়ার, ভিউ সব আসবে এবং পেজ গ্রোথ করবে।</p>
+    </details>
+    <details>
+      <summary>পেমেন্ট আগে কেন করতে হয়?</summary>
+      <p>আমরা ডলার কিনে কাজ করে থাকি, তাই পেমেন্ট আগে নিয়ে থাকি। bKash-এ Send Money করে শেষ চার নম্বর অথবা TrxID — যেকোনো একটা দিয়ে অর্ডার পাঠালে আমরা পেমেন্ট কনফার্ম করে কাজ শুরু করি এবং ১–২ ঘণ্টার মধ্যে আপডেট দেওয়া হয়।</p>
+    </details>
+    <details>
+      <summary>আমার পেজ বা আইডি কি সেফ থাকবে?</summary>
+      <p>হ্যাঁ, আমাদের সার্ভিস ১০০% সেফ ও লাইফটাইম গ্যারান্টিড। অর্ডারের জন্য শুধু পেজ বা প্রোফাইলের লিংক লাগবে, পাসওয়ার্ড কখনোই চাওয়া হয় না।</p>
+    </details>
+    <details>
+      <summary>অর্ডার করার পর কী হবে?</summary>
+      <p>প্রথমে প্যাকেজ বেছে bKash-এ Send Money করুন, তারপর অর্ডার ফর্মে যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ চার নম্বর অথবা TrxID — যেকোনো একটা দিয়ে অর্ডার পাঠান। আমরা সেটা মিলিয়ে পেমেন্ট কনফার্ম করলেই কাজ শুরু হয়ে যাবে এবং অগ্রগতির আপডেট WhatsApp-এই পাবেন।</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h3>Follow Bazar BD</h3>
+    <div class="foot-grid">
+      <div>
+        <p><b style="color:#fff">যোগাযোগ</b></p>
+        <p>WhatsApp: <a href="https://wa.me/8801601123633" target="_blank" rel="noopener">+880 1601-123633</a></p>
+        <p>bKash: 01892773889</p>
+      </div>
+      <div>
+        <p><b style="color:#fff">অফিস</b></p>
+        <p>মুগদা হাসপাতালের পেছনে, ঢাকা</p>
+        <p>অফিস থেকে সরাসরি সার্ভিস নেওয়া যাবে।</p>
+      </div>
+      <div>
+        <p><b style="color:#fff">আমাদের প্রতিশ্রুতি</b></p>
+        <p>১০০% সেফ ও লাইফটাইম গ্যারান্টিড সার্ভিস। অর্ডার কনফার্মের পরেই দ্রুত কাজ শুরু।</p>
+      </div>
+    </div>
+    <p class="copyright">© Follow Bazar BD — সব প্যাকেজের দাম বাংলাদেশি টাকায় (৳)।</p>
+  </div>
+</footer>
+
+<div class="bottom-bar">
+  <div class="inner">
+    <a class="b-pkg" href="#packages">প্যাকেজ দেখুন</a>
+    <a class="b-wa" href="https://wa.me/8801601123633?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Follow%20Bazar%20BD%20%E0%A6%A5%E0%A7%87%E0%A6%95%E0%A7%87%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%20%E0%A6%95%E0%A6%B0%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+      WhatsApp-এ অর্ডার
+    </a>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <button class="x" id="closeSheet" type="button" aria-label="বন্ধ করুন">✕</button>
+    <h3 id="sheetTitle">অর্ডার করুন</h3>
+    <div class="sel"><b id="selName"></b><span class="price" id="selPrice"></span></div>
+    <form id="orderForm" novalidate>
+      <label for="fName">আপনার নাম</label>
+      <input id="fName" type="text" autocomplete="name" placeholder="যেমন: মোঃ রাহিম">
+      <label for="fLink">পেজ / প্রোফাইলের লিংক</label>
+      <input id="fLink" type="text" inputmode="url" placeholder="facebook.com/yourpage">
+      <p class="hint">শুধু লিংকটাই লাগবে — পাসওয়ার্ড কখনোই দেবেন না।</p>
+      <label for="fPhone">আপনার WhatsApp নম্বর</label>
+      <input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX">
+      <div class="bkash-box">
+        <h4>bKash-এ পেমেন্ট করুন (Send Money)</h4>
+        <div class="pay-amount">
+          <span>পরিশোধের পরিমাণ</span>
+          <strong id="sheetAmount"></strong>
+        </div>
+        <div class="bkash">
+          <span class="b-logo">bKash</span>
+          <span class="num">01892773889</span>
+          <button class="copy-btn copy-bkash" type="button">নম্বর কপি করুন</button>
+        </div>
+        <ol>
+          <li>bKash অ্যাপ খুলে <b>Send Money</b> অপশনে যান (Payment নয়)।</li>
+          <li><b>01892773889</b> নম্বরে উপরের পরিমাণটা হুবহু পাঠান।</li>
+          <li>নিচে <b>যে নম্বর থেকে টাকা পাঠিয়েছেন তার শেষ চার নম্বর</b> অথবা কনফার্মেশন SMS / অ্যাপ থেকে <b>TrxID</b> — যেকোনো একটা লিখুন।</li>
+        </ol>
+        <p class="hint">আমরা ডলার কিনে কাজ করে থাকি, তাই পেমেন্ট আগে নিয়ে থাকি। পেমেন্ট কনফার্ম হলেই কাজ শুরু, ১–২ ঘণ্টার মধ্যে আপডেট পাবেন।</p>
+      </div>
+      <label for="fBkash">bKash নম্বর (যে নাম্বার থেকে টাকা পাঠিয়েছেন তার শেষ চার নম্বর) অথবা TrxID — যেকোনো একটা দিলেই হবে</label>
+      <input id="fBkash" type="tel" autocomplete="off" inputmode="numeric" placeholder="শেষ চার নম্বর — যেমন: 7389">
+      <div class="or-divider" aria-hidden="true">অথবা</div>
+      <label class="sub" for="fTrx">Transaction ID (TrxID)</label>
+      <input id="fTrx" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TrxID — যেমন: 9HX7K2LMNP">
+      <p class="hint">দুটোর যেকোনো একটা দিলেই হবে। TrxID পেমেন্টের কনফার্মেশন SMS বা bKash অ্যাপের হিস্ট্রিতে পাবেন।</p>
+      <p class="err" id="formErr" role="alert"></p>
+      <div class="actions">
+        <button class="btn btn-cancel" type="button" id="cancelSheet">বাতিল</button>
+        <button class="btn btn-wa" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+          WhatsApp-এ অর্ডার পাঠান
+        </button>
+      </div>
+      <p class="hint" style="margin-top:12px">বাটনে চাপ দিলে অর্ডারের সব তথ্যসহ WhatsApp খুলবে — শুধু সেন্ড চাপলেই অর্ডার পৌঁছে যাবে।</p>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast">bKash নম্বর কপি হয়েছে</div>
+
+<script>
+var WA = "8801601123633";
+var CATALOG = [
+ {cat:"facebook", title:"ফেসবুক মনিটাইজেশন ও পলিসি ইস্যু", tag:"মনিটাইজেশন", items:[
+   ["ফুল মনিটাইজেশন প্যাকেজ","৳ ৩,৯৯৯","",1],
+   ["60K ওয়াচটাইম","৳ ৫৯৯"],
+   ["600K ওয়াচটাইম","৳ ১,৪৯৯"],
+   ["মনিটাইজেশন পলিসি ইস্যু রিমুভ","৳ ৯৯৯"],
+   ["পেজ/আইডি গ্রিন কোয়ালিটি রিকভারি","৳ ৪৯৯"]
+ ]},
+ {cat:"facebook", title:"ফেসবুক বট ফলোয়ার", tag:"বট ফলোয়ার",
+  note:"শুধুমাত্র আইডি বা পেজে সংখ্যা দেখানোর জন্য — এতে লাইক-কমেন্ট বা রিচ আসবে না।",
+  items:[
+   ["5K বট ফলোয়ার","৳ 600"],["10K বট ফলোয়ার","৳ 1,000"],["20K বট ফলোয়ার","৳ 1,800"],
+   ["30K বট ফলোয়ার","৳ 2,500"],["40K বট ফলোয়ার","৳ 3,200"],["50K বট ফলোয়ার","৳ 3,800"],
+   ["60K বট ফলোয়ার","৳ 4,300"],["70K বট ফলোয়ার","৳ 4,700"],["80K বট ফলোয়ার","৳ 4,800"],
+   ["90K বট ফলোয়ার","৳ 4,900"],["১ লাখ বট ফলোয়ার","৳ ৫,০০০","সবচেয়ে বড় প্যাকেজ",1]
+ ]},
+ {cat:"facebook", title:"বাংলাদেশি রিয়েল ফলোয়ার", tag:"রিয়েল ফলোয়ার",
+  note:"১০০% আসল ফলোয়ার — এতে লাইক, কমেন্ট, শেয়ার, ভিউ সব আসবে এবং পেজ গ্রোথ করবে।",
+  items:[
+   ["5K বাংলাদেশি রিয়েল ফলোয়ার","৳ 900"],["10K বাংলাদেশি রিয়েল ফলোয়ার","৳ 1,500"],
+   ["20K বাংলাদেশি রিয়েল ফলোয়ার","৳ 2,700"],["30K বাংলাদেশি রিয়েল ফলোয়ার","৳ 3,750"],
+   ["40K বাংলাদেশি রিয়েল ফলোয়ার","৳ 4,800"],["50K বাংলাদেশি রিয়েল ফলোয়ার","৳ 5,700"],
+   ["60K বাংলাদেশি রিয়েল ফলোয়ার","৳ 6,450"],["70K বাংলাদেশি রিয়েল ফলোয়ার","৳ 7,050"],
+   ["80K বাংলাদেশি রিয়েল ফলোয়ার","৳ 7,200"],["90K বাংলাদেশি রিয়েল ফলোয়ার","৳ 7,350"],
+   ["১ লাখ বাংলাদেশি রিয়েল ফলোয়ার","৳ ৭,৫০০","সবচেয়ে বড় প্যাকেজ",1]
+ ]},
+ {cat:"facebook", title:"ফেসবুক রিঅ্যাক্ট, ভিউ ও স্টার", tag:"এনগেজমেন্ট", items:[
+   ["1K রিঅ্যাক্ট (Love/Care/Haha)","৳ 199"],
+   ["1K শেয়ার","৳ 300"],
+   ["100 কাস্টম কমেন্ট","৳ 150"],
+   ["50 Star","৳ 750"],
+   ["100 Star","৳ 1,500"],
+   ["5K ভিডিও ভিউ","৳ 300"],
+   ["10K ভিডিও ভিউ","৳ 500"],
+   ["20K ভিডিও ভিউ","৳ 900"],
+   ["100K ভিডিও ভিউ","৳ 2,500"]
+ ]},
+ {cat:"instagram", title:"ইনস্টাগ্রাম সার্ভিস", tag:"ইনস্টাগ্রাম", items:[
+   ["ইনস্টাগ্রাম 10K ফলোয়ার","৳ 1,499"],
+   ["ইনস্টাগ্রাম 10K লাইক","৳ 999"],
+   ["ইনস্টাগ্রাম 20K ভিডিও ভিউ","৳ 299"],
+   ["ইনস্টাগ্রাম 100K ভিডিও ভিউ","৳ 799"],
+   ["ইনস্টাগ্রাম 1K কমেন্ট / শেয়ার","৳ 200"],
+   ["ইনস্টাগ্রাম ধামাকা অফার: ১ লাখ ফলোয়ার + ৩ লাখ ভিউ ফ্রি","৳ 5,000","ধামাকা অফার",1]
+ ]},
+ {cat:"tiktok", title:"টিকটক সার্ভিস", tag:"টিকটক", items:[
+   ["টিকটক 10K ফলোয়ার","৳ 1,499"],
+   ["টিকটক 10K লাইক","৳ 999"],
+   ["টিকটক 20K ভিউ","৳ 299"],
+   ["টিকটক 100K ভিউ","৳ 799"],
+   ["টিকটক 1K কমেন্ট / শেয়ার","৳ 200"],
+   ["টিকটক ধামাকা অফার: ১ লাখ ফলোয়ার + ৩ লাখ ভিউ ফ্রি","৳ 5,000","ধামাকা অফার",1]
+ ]},
+ {cat:"youtube", title:"ইউটিউব সার্ভিস", tag:"ইউটিউব", items:[
+   ["ইউটিউব 1K সাবস্ক্রাইবার","৳ 699"],
+   ["ইউটিউব 1K ভিউ","৳ 199"],
+   ["ইউটিউব 4,000 ঘণ্টা ওয়াচটাইম","৳ ২,৪৯৯"],
+   ["ইউটিউব ফুল মনিটাইজেশন","৳ ৩,১৯৯","",1]
+ ]},
+ {cat:"combo", title:"স্পেশাল ধামাকা কম্বো অফার", tag:"কম্বো", items:[
+   ["স্টার্টার কম্বো: ৫,০০০ ফলোয়ার + ৬০K ওয়াচটাইম + ১K রিঅ্যাক্ট","৳ ১,১৯৯","কম্বো অফার",1],
+   ["বিজনেস মেগা কম্বো: ১০,০০০ ফলোয়ার + ফুল মনিটাইজেশন + ১০K ভিউ","৳ ৪,৪৯৯","মেগা কম্বো",1]
+ ]},
+ {cat:"combo", title:"অতিরিক্ত সার্ভিস", tag:"অতিরিক্ত", items:[
+   ["TIN সার্টিফিকেট","৳ ৪৯৯"],
+   ["25K রিলস বান্ডেল","৳ ২৯৯"],
+   ["ফেসবুক পেজ সেটআপ ও কভার ডিজাইন","৳ ৪৯৯"]
+ ]}
+];
+
+var catalogEl = document.getElementById("catalog");
+var selected = null;
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+
+CATALOG.forEach(function(group){
+  var sec = document.createElement("div");
+  sec.className = "cat";
+  sec.dataset.cat = group.cat;
+  var html = '<div class="cat-head"><h3>'+esc(group.title)+'</h3><span class="tag">'+esc(group.tag)+'</span></div>';
+  if(group.note) html += '<p class="cat-note">'+esc(group.note)+'</p>';
+  html += '<div class="grid">';
+  group.items.forEach(function(it){
+    var name=it[0], price=it[1], sub=it[2]||"", hot=it[3];
+    html += '<article class="pkg'+(hot?" hot":"")+'" data-name="'+esc((group.title+" "+name).toLowerCase())+'">'
+      + (hot && sub ? '<span class="hot-tag">★ '+esc(sub)+'</span>' : "")
+      + '<h4>'+esc(name)+'</h4>'
+      + (sub && !hot ? '<p class="sub">'+esc(sub)+'</p>' : "")
+      + '<div class="row"><span class="price">'+esc(price)+'<small>/-</small></span>'
+      + '<button type="button" class="order-btn" data-name="'+esc(name)+'" data-price="'+esc(price)+'">অর্ডার করুন</button></div></article>';
+  });
+  html += "</div>";
+  sec.innerHTML = html;
+  catalogEl.appendChild(sec);
+});
+
+/* filter + search */
+var activeFilter = "all";
+var searchEl = document.getElementById("search");
+function applyFilter(){
+  var q = searchEl.value.trim().toLowerCase();
+  var anyVisible = false;
+  document.querySelectorAll(".cat").forEach(function(sec){
+    var catOk = activeFilter==="all" || sec.dataset.cat===activeFilter;
+    var secVisible = false;
+    sec.querySelectorAll(".pkg").forEach(function(card){
+      var show = catOk && (!q || card.dataset.name.indexOf(q) !== -1);
+      card.style.display = show ? "" : "none";
+      if(show){ secVisible = true; anyVisible = true; }
+    });
+    sec.style.display = secVisible ? "" : "none";
+  });
+  document.getElementById("empty").style.display = anyVisible ? "none" : "block";
+}
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    chip.setAttribute("aria-pressed","true");
+    activeFilter = chip.dataset.filter;
+    applyFilter();
+    var bar=chip.parentElement; bar.scrollTo({left:chip.offsetLeft-(bar.clientWidth-chip.clientWidth)/2, behavior:"smooth"});
+    if(window.innerWidth <= 720){
+      var y = catalogEl.getBoundingClientRect().top + window.scrollY - 122;
+      if(window.scrollY > y || window.scrollY < y - 220){
+        window.scrollTo({top:y, behavior:"smooth"});
+      }
+    }
+  });
+});
+searchEl.addEventListener("input", applyFilter);
+
+/* order sheet */
+var overlay = document.getElementById("overlay");
+function openSheet(name, price){
+  selected = {name:name, price:price};
+  document.getElementById("selName").textContent = name;
+  document.getElementById("selPrice").textContent = price + "/-";
+  document.getElementById("sheetAmount").textContent = price + "/-";
+  document.getElementById("payAmount").textContent = price + "/-";
+  document.getElementById("payAmountStep").textContent = "এই প্যাকেজের জন্য " + price + "/- হুবহু Send Money করুন।";
+  document.getElementById("formErr").textContent = "";
+  overlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(function(){document.getElementById("fName").focus()}, 60);
+}
+function closeSheet(){
+  overlay.classList.remove("open");
+  document.body.style.overflow = "";
+}
+catalogEl.addEventListener("click", function(e){
+  var btn = e.target.closest(".order-btn");
+  if(btn) openSheet(btn.dataset.name, btn.dataset.price);
+});
+document.getElementById("closeSheet").addEventListener("click", closeSheet);
+document.getElementById("cancelSheet").addEventListener("click", closeSheet);
+overlay.addEventListener("click", function(e){ if(e.target===overlay) closeSheet(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeSheet(); });
+
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = document.getElementById("fName").value.trim();
+  var link = document.getElementById("fLink").value.trim();
+  var phone = document.getElementById("fPhone").value.trim();
+  var bkashFrom = document.getElementById("fBkash").value.trim();
+  var trx = document.getElementById("fTrx").value.trim().toUpperCase();
+  var err = document.getElementById("formErr");
+  if(!name){ err.textContent = "অনুগ্রহ করে আপনার নাম লিখুন।"; document.getElementById("fName").focus(); return; }
+  if(!link){ err.textContent = "অনুগ্রহ করে পেজ / প্রোফাইলের লিংক দিন।"; document.getElementById("fLink").focus(); return; }
+  if(phone.replace(/\D/g,"").length < 10){ err.textContent = "সঠিক WhatsApp নম্বর দিন (কমপক্ষে ১০ ডিজিট)।"; document.getElementById("fPhone").focus(); return; }
+  if(!bkashFrom && !trx){ err.textContent = "bKash নম্বরের শেষ চার নম্বর অথবা TrxID — যেকোনো একটা দিন।"; document.getElementById("fBkash").focus(); return; }
+  err.textContent = "";
+  var msg = "আসসালামু আলাইকুম, আমি Follow Bazar BD থেকে অর্ডার করতে চাই।\n"
+    + "প্যাকেজ: " + selected.name + "\n"
+    + "মূল্য: " + selected.price + "/-\n"
+    + "নাম: " + name + "\n"
+    + "পেজ/প্রোফাইল লিংক: " + link + "\n"
+    + "WhatsApp নম্বর: " + phone;
+  if(bkashFrom) msg += "\nbKash নম্বরের শেষ চার নম্বর: " + bkashFrom;
+  if(trx) msg += "\nTrxID: " + trx;
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
+  closeSheet();
+});
+
+/* payment accordion: open on desktop, collapsed on mobile */
+var bkashDetails = document.getElementById("bkashDetails");
+var mqMobile = window.matchMedia("(max-width: 720px)");
+function syncBkashAccordion(){ bkashDetails.open = !mqMobile.matches; }
+syncBkashAccordion();
+if(mqMobile.addEventListener) mqMobile.addEventListener("change", syncBkashAccordion);
+
+/* FAQ: one open at a time */
+document.querySelectorAll("#faq details").forEach(function(d){
+  d.addEventListener("toggle", function(){
+    if(d.open) document.querySelectorAll("#faq details").forEach(function(o){ if(o!==d) o.open=false; });
+  });
+});
+
+/* copy bKash */
+var toast = document.getElementById("toast");
+document.querySelectorAll(".copy-bkash").forEach(function(btn){ btn.addEventListener("click", function(){
+  function done(){
+    toast.classList.add("show");
+    setTimeout(function(){toast.classList.remove("show")}, 2200);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText("01892773889").then(done, done);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = "01892773889"; document.body.appendChild(ta);
+    ta.select(); try{document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta); done();
+  }
+}); });
+</script>
+</body>
+</html>
