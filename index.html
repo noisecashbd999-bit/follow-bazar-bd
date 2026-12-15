@@ -475,7 +475,7 @@ section{scroll-margin-top:76px}
       <input id="fTrx" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TrxID — যেমন: 9HX7K2LMNP">
       <p class="hint">দুটোর যেকোনো একটা দিলেই হবে। TrxID পেমেন্টের কনফার্মেশন SMS বা bKash অ্যাপের হিস্ট্রিতে পাবেন।</p>
       <p class="err" id="formErr" role="alert"></p>
-      <p id="formOk" style="display:none;background:var(--card2);border:1px solid var(--green);border-radius:12px;padding:14px;font-weight:700"></p>
+      <div id="formOk" style="display:none;background:var(--card2);border:1px solid var(--green);border-radius:12px;padding:14px;font-weight:700"></div>
       <div class="actions">
         <button class="btn btn-cancel" type="button" id="cancelSheet">বাতিল</button>
         <button class="btn btn-wa" type="submit">
@@ -639,6 +639,10 @@ function openSheet(name, price){
   document.getElementById("payAmount").textContent = price + "/-";
   document.getElementById("payAmountStep").textContent = "এই প্যাকেজের জন্য " + price + "/- হুবহু Send Money করুন।";
   document.getElementById("formErr").textContent = "";
+  var okReset = document.getElementById("formOk");
+  okReset.style.display = "none"; okReset.innerHTML = "";
+  var submitBtn = document.querySelector("#orderForm button[type=submit]");
+  submitBtn.disabled = false; submitBtn.textContent = "অর্ডার সাবমিট করুন";
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
   setTimeout(function(){document.getElementById("fName").focus()}, 60);
@@ -678,13 +682,34 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
     packageName: selected.name, price: selected.price,
     bkashProof: proof, status: "pending",
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  }).then(function(){
+  }).then(function(docRef){
     var ok = document.getElementById("formOk");
+    var orderId = docRef.id;
+    var trackUrl = "track.html?id=" + encodeURIComponent(orderId);
     ok.style.display = "block";
-    ok.textContent = "✅ আপনার অর্ডার পৌঁছেছে! পেমেন্ট যাচাই করে আমরা আপনার WhatsApp নম্বরে কনফার্ম করবো ইনশাআল্লাহ। কাজ শুরু হলে ১–২ ঘণ্টার মধ্যে আপডেট পাবেন।";
+    ok.innerHTML = "✅ আপনার অর্ডার পৌঁছেছে! পেমেন্ট যাচাই করে আমরা আপনার WhatsApp নম্বরে কনফার্ম করবো ইনশাআল্লাহ। কাজ শুরু হলে ১–২ ঘণ্টার মধ্যে আপডেট পাবেন।"
+      + '<div style="margin-top:12px;background:var(--card);border:1px dashed var(--green);border-radius:12px;padding:12px;text-align:center">'
+      + '<div style="font-size:14px;color:var(--muted)">আপনার Order ID</div>'
+      + '<div style="font-size:20px;font-weight:800;word-break:break-all;margin:4px 0 10px">' + esc(orderId) + '</div>'
+      + '<button type="button" id="copyOrderId" style="border:0;cursor:pointer;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;font-family:inherit;background:var(--green);color:#fff">Order ID কপি করুন</button>'
+      + '<a href="' + trackUrl + '" style="display:inline-flex;align-items:center;justify-content:center;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;margin-left:8px;background:var(--card2);color:var(--ink);border:1px solid var(--line);text-decoration:none">অর্ডার ট্র্যাক করুন</a>'
+      + '</div>'
+      + '<div style="margin-top:10px;font-size:14px">এই Order ID-টা সেভ করে রাখুন (স্ক্রিনশট নিয়ে রাখলেও হবে)। পরে এই ID দিয়ে ট্র্যাকিং পেজে আপনার অর্ডারের অবস্থা দেখতে পারবেন।</div>';
     btn.textContent = "অর্ডার সাবমিট হয়েছে";
     document.getElementById("orderForm").reset();
-    setTimeout(function(){ closeSheet(); ok.style.display="none"; btn.disabled=false; btn.textContent="অর্ডার সাবমিট করুন"; }, 4000);
+    ok.scrollIntoView({behavior:"smooth", block:"center"});
+    document.getElementById("copyOrderId").addEventListener("click", function(){
+      var copyBtn = this;
+      function done(){ copyBtn.textContent = "কপি হয়েছে ✓"; }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(orderId).then(done, done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = orderId; document.body.appendChild(ta);
+        ta.select(); try{document.execCommand("copy")}catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
   }).catch(function(){
     btn.disabled = false; btn.textContent = "অর্ডার সাবমিট করুন";
     err.textContent = "দুঃখিত, অর্ডার পাঠানো যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন, অথবা WhatsApp-এ যোগাযোগ করুন।";
