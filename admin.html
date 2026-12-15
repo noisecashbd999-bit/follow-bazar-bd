@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Follow Bazar BD — অ্যাডমিন প্যানেল</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f5;--card:#fff;--card2:#e7f2ea;--ink:#12291c;--muted:#5a7263;--line:#d5e5da;--green:#0e7a4a;--wa:#25d366;--gold:#b8860b;--red:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1710;--card:#14241a;--card2:#1a2f21;--ink:#e8f3ec;--muted:#9db8a8;--line:#24402f}}
+*{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--green),#0a4a30);color:#fff;display:grid;place-items:center;font-family:"Baloo Da 2";font-weight:800;font-size:19px}
+h1{font-size:22px;margin:0} .sub{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.btn{border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:12px 20px;min-height:48px;font-size:16px;font-family:inherit}
+.btn-green{background:var(--green);color:#fff}.btn-ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;font-weight:600;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.order{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.order .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pkg{font-weight:800;font-size:17px}.price{color:var(--green);font-weight:800}
+.badge{padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.st-pending{background:#fdf3d7;color:#8a6d00}.st-approved{background:#dff5e6;color:#0e7a4a}.st-rejected{background:#fde3e0;color:#c0392b}.st-done{background:var(--card2);color:var(--muted)}
+.row{margin-top:6px;font-size:15px;word-break:break-all}.row b{color:var(--muted);font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button,.actions a{border:0;cursor:pointer;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;font-size:15px;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center}
+.a-approve{background:var(--green);color:#fff}.a-reject{background:#fde3e0;color:var(--red)}.a-done{background:var(--card2);color:var(--ink)}.a-wa{background:var(--wa);color:#fff}.a-del{background:transparent;color:var(--red);border:1px solid var(--red)!important}
+.count{font-weight:700;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="logo-mark">F</span>
+  <div><h1>Follow Bazar BD — অ্যাডমিন প্যানেল</h1><div class="sub" id="who">অর্ডার ম্যানেজমেন্ট</div></div>
+  <button class="btn btn-ghost" id="logout" style="margin-left:auto;display:none">লগআউট</button>
+</header>
+
+<div class="card" id="loginBox">
+  <p>অর্ডার দেখতে আপনার Google অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+  <button class="btn btn-green" id="login">Google দিয়ে লগইন করুন</button>
+  <p id="loginErr" style="color:var(--red);font-weight:600"></p>
+</div>
+
+<div id="panel" style="display:none">
+  <div class="filters" id="filters">
+    <button class="chip" data-f="all" aria-pressed="true">সব</button>
+    <button class="chip" data-f="pending" aria-pressed="false">পেন্ডিং</button>
+    <button class="chip" data-f="approved" aria-pressed="false">অ্যাপ্রুভড</button>
+    <button class="chip" data-f="done" aria-pressed="false">সম্পন্ন</button>
+    <button class="chip" data-f="rejected" aria-pressed="false">রিজেক্টেড</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBAIP_14boT-kj2RlxPw0usjdb1O2xJzug",authDomain:"anonymous-notes-26ec2.firebaseapp.com",projectId:"anonymous-notes-26ec2",storageBucket:"anonymous-notes-26ec2.firebasestorage.app",messagingSenderId:"68906062012",appId:"1:68906062012:web:5ebb858a548d238064c0b9"});
+var auth = firebase.auth(), db = firebase.firestore();
+var ADMIN_EMAIL = "noisecashbd999@gmail.com";
+var orders = [], filter = "all", unsub = null;
+var ST = {pending:"পেন্ডিং", approved:"অ্যাপ্রুভড", rejected:"রিজেক্টেড", done:"সম্পন্ন"};
+
+document.getElementById("login").onclick = function(){
+  var p = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(p).catch(function(e){
+    document.getElementById("loginErr").textContent = "লগইন হয়নি: " + e.message;
+  });
+};
+document.getElementById("logout").onclick = function(){ auth.signOut(); };
+
+auth.onAuthStateChanged(function(user){
+  var loginBox = document.getElementById("loginBox"), panel = document.getElementById("panel");
+  if(user && user.email === ADMIN_EMAIL){
+    loginBox.style.display = "none"; panel.style.display = "block";
+    document.getElementById("logout").style.display = "block";
+    document.getElementById("who").textContent = user.email;
+    if(unsub) unsub();
+    unsub = db.collection("orders").orderBy("createdAt","desc").onSnapshot(function(snap){
+      orders = snap.docs.map(function(d){ var o = d.data(); o.id = d.id; return o; });
+      render();
+    }, function(e){ document.getElementById("count").textContent = "অর্ডার লোড হয়নি: " + e.message; });
+  } else {
+    panel.style.display = "none"; loginBox.style.display = "block";
+    document.getElementById("logout").style.display = user ? "block" : "none";
+    if(user) document.getElementById("loginErr").textContent = "এই অ্যাকাউন্টের অ্যাডমিন অ্যাক্সেস নেই (" + user.email + ")। সঠিক অ্যাকাউন্ট দিয়ে লগইন করুন।";
+    if(unsub){ unsub(); unsub = null; }
+  }
+});
+
+document.getElementById("filters").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  document.querySelectorAll(".chip").forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+  b.setAttribute("aria-pressed","true"); filter = b.dataset.f; render();
+});
+
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+function waNum(n){ var d = String(n||"").replace(/\D/g,""); if(d.indexOf("880")===0) return d; if(d.indexOf("0")===0) return "88"+d; return d; }
+
+function render(){
+  var list = orders.filter(function(o){ return filter==="all" || o.status===filter; });
+  var pend = orders.filter(function(o){ return o.status==="pending"; }).length;
+  document.getElementById("count").textContent = "মোট অর্ডার: " + orders.length + " | পেন্ডিং: " + pend;
+  var el = document.getElementById("list");
+  if(!list.length){ el.innerHTML = '<div class="card">এই তালিকায় কোনো অর্ডার নেই।</div>'; return; }
+  el.innerHTML = list.map(function(o){
+    var t = o.createdAt && o.createdAt.toDate ? o.createdAt.toDate().toLocaleString("bn-BD") : "";
+    var link = /^https?:\/\//.test(o.pageLink||"") ? o.pageLink : "https://" + (o.pageLink||"");
+    return '<div class="order"><div class="top"><span class="pkg">' + esc(o.packageName) + ' <span class="price">' + esc(o.price) + '/-</span></span>'
+      + '<span class="badge st-' + esc(o.status) + '">' + (ST[o.status]||esc(o.status)) + '</span></div>'
+      + '<div class="row"><b>নাম:</b> ' + esc(o.customerName) + '</div>'
+      + '<div class="row"><b>পেজ/প্রোফাইল:</b> <a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(o.pageLink) + '</a></div>'
+      + '<div class="row"><b>WhatsApp:</b> ' + esc(o.whatsapp) + '</div>'
+      + '<div class="row"><b>bKash প্রুফ:</b> ' + esc(o.bkashProof) + '</div>'
+      + '<div class="row"><b>সময়:</b> ' + esc(t) + '</div>'
+      + '<div class="actions">'
+      + (o.status!=="approved" ? '<button class="a-approve" data-act="approved" data-id="' + o.id + '">Approve করুন</button>' : '')
+      + (o.status!=="done" ? '<button class="a-done" data-act="done" data-id="' + o.id + '">কাজ সম্পন্ন</button>' : '')
+      + (o.status!=="rejected" ? '<button class="a-reject" data-act="rejected" data-id="' + o.id + '">Reject করুন</button>' : '')
+      + '<a class="a-wa" href="https://wa.me/' + waNum(o.whatsapp) + '" target="_blank" rel="noopener">WhatsApp করুন</a>'
+      + '<button class="a-del" data-act="delete" data-id="' + o.id + '">ডিলিট</button>'
+      + '</div></div>';
+  }).join("");
+}
+
+document.getElementById("list").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]"); if(!b) return;
+  var id = b.dataset.id, act = b.dataset.act;
+  if(act === "delete"){
+    if(confirm("এই অর্ডারটা ডিলিট করবেন?")) db.collection("orders").doc(id).delete();
+  } else {
+    db.collection("orders").doc(id).update({status: act});
+  }
+});
+</script>
+</body>
+</html>
