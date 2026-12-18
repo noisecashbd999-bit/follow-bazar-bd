@@ -25,7 +25,7 @@ h1{font-size:22px;margin:0} .sub{color:var(--muted);font-size:14px}
 .order .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pkg{font-weight:800;font-size:17px}.price{color:var(--green);font-weight:800}
 .badge{padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.st-pending{background:#fdf3d7;color:#8a6d00}.st-approved{background:#dff5e6;color:#0e7a4a}.st-rejected{background:#fde3e0;color:#c0392b}.st-done{background:var(--card2);color:var(--muted)}
+.st-pending{background:#fdf3d7;color:#8a6d00}.st-paid{background:#dff5e6;color:#0e7a4a}.st-approved{background:#dff5e6;color:#0e7a4a}.st-rejected{background:#fde3e0;color:#c0392b}.st-done{background:var(--card2);color:var(--muted)}
 .row{margin-top:6px;font-size:15px;word-break:break-all}.row b{color:var(--muted);font-weight:600}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .actions button,.actions a{border:0;cursor:pointer;font-weight:700;border-radius:10px;padding:10px 16px;min-height:44px;font-size:15px;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center}
@@ -68,7 +68,7 @@ firebase.initializeApp({apiKey:"AIzaSyBAIP_14boT-kj2RlxPw0usjdb1O2xJzug",authDom
 var auth = firebase.auth(), db = firebase.firestore();
 var ADMIN_EMAIL = "noisecashbd999@gmail.com";
 var orders = [], filter = "all", unsub = null;
-var ST = {pending:"পেন্ডিং", approved:"অ্যাপ্রুভড", rejected:"রিজেক্টেড", done:"সম্পন্ন"};
+var ST = {pending:"পেন্ডিং", paid:"পেমেন্ট সম্পন্ন", approved:"অ্যাপ্রুভড", rejected:"রিজেক্টেড", done:"সম্পন্ন"};
 
 document.getElementById("login").onclick = function(){
   var p = new firebase.auth.GoogleAuthProvider();

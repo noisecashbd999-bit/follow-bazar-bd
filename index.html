@@ -450,7 +450,12 @@ section{scroll-margin-top:76px}
       <p class="hint">শুধু লিংকটাই লাগবে — পাসওয়ার্ড কখনোই দেবেন না।</p>
       <label for="fPhone">আপনার WhatsApp নম্বর</label>
       <input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX">
-      <div class="bkash-box">
+      <label>পেমেন্টের উপায় বেছে নিন</label>
+      <div style="display:grid;gap:8px;margin:6px 0 12px">
+        <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="radio" name="payMethod" value="online" checked> অনলাইনে bKash পেমেন্ট (অটো যাচাই)</label>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="radio" name="payMethod" value="manual"> ম্যানুয়াল bKash Send Money (01892773889)</label>
+      </div>
+      <div class="bkash-box" id="manualBkashBox">
         <h4>bKash-এ পেমেন্ট করুন (Send Money)</h4>
         <div class="pay-amount">
           <span>পরিশোধের পরিমাণ</span>
@@ -642,7 +647,7 @@ function openSheet(name, price){
   var okReset = document.getElementById("formOk");
   okReset.style.display = "none"; okReset.innerHTML = "";
   var submitBtn = document.querySelector("#orderForm button[type=submit]");
-  submitBtn.disabled = false; submitBtn.textContent = "অর্ডার সাবমিট করুন";
+  submitBtn.disabled = false; if(window.syncPayMethod) syncPayMethod();
   overlay.classList.add("open");
   document.body.style.overflow = "hidden";
   setTimeout(function(){document.getElementById("fName").focus()}, 60);
@@ -671,11 +676,12 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
   if(!name){ err.textContent = "অনুগ্রহ করে আপনার নাম লিখুন।"; document.getElementById("fName").focus(); return; }
   if(!link){ err.textContent = "অনুগ্রহ করে পেজ / প্রোফাইলের লিংক দিন।"; document.getElementById("fLink").focus(); return; }
   if(phone.replace(/\D/g,"").length < 10){ err.textContent = "সঠিক WhatsApp নম্বর দিন (কমপক্ষে ১০ ডিজিট)।"; document.getElementById("fPhone").focus(); return; }
-  if(!bkashFrom && !trx){ err.textContent = "bKash নম্বরের শেষ চার নম্বর অথবা TrxID — যেকোনো একটা দিন।"; document.getElementById("fBkash").focus(); return; }
+  var payMethod=document.querySelector('input[name="payMethod"]:checked').value;
+  if(payMethod==="manual" && !bkashFrom && !trx){ err.textContent = "bKash নম্বরের শেষ চার নম্বর অথবা TrxID — যেকোনো একটা দিন।"; document.getElementById("fBkash").focus(); return; }
   err.textContent = "";
   var btn = document.querySelector("#orderForm button[type=submit]");
   btn.disabled = true; btn.textContent = "অর্ডার পাঠানো হচ্ছে...";
-  var proof = trx ? ("TrxID: " + trx) : ("শেষ চার নম্বর: " + bkashFrom);
+  var proof = payMethod==="online" ? "" : (trx ? ("TrxID: " + trx) : ("শেষ চার নম্বর: " + bkashFrom));
   if(trx && bkashFrom) proof = "শেষ চার নম্বর: " + bkashFrom + " | TrxID: " + trx;
   db.collection("orders").add({
     customerName: name, pageLink: link, whatsapp: phone,
@@ -686,6 +692,13 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
     var ok = document.getElementById("formOk");
     var orderId = docRef.id;
     var trackUrl = "track.html?id=" + encodeURIComponent(orderId);
+    if(payMethod==="online"){
+      var pf=document.createElement("form"); pf.method="POST";
+      pf.action="https://followbazarbd.gt.tc/pay/create.php";
+      [["order_id",orderId],["package_name",selected.name],["customer_name",name],["whatsapp",phone]].forEach(function(kv){
+        var i=document.createElement("input"); i.type="hidden"; i.name=kv[0]; i.value=kv[1]; pf.appendChild(i);});
+      document.body.appendChild(pf); pf.submit(); return;
+    }
     ok.style.display = "block";
     ok.innerHTML = "✅ আপনার অর্ডার পৌঁছেছে! পেমেন্ট যাচাই করে আমরা আপনার WhatsApp নম্বরে কনফার্ম করবো ইনশাআল্লাহ। কাজ শুরু হলে ১–২ ঘণ্টার মধ্যে আপডেট পাবেন।"
       + '<div style="margin-top:12px;background:var(--card);border:1px dashed var(--green);border-radius:12px;padding:12px;text-align:center">'
@@ -715,6 +728,19 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
     err.textContent = "দুঃখিত, অর্ডার পাঠানো যায়নি। ইন্টারনেট চেক করে আবার চেষ্টা করুন, অথবা WhatsApp-এ যোগাযোগ করুন।";
   });
 });
+
+/* payment method toggle */
+function syncPayMethod(){
+  var m=document.querySelector('input[name="payMethod"]:checked').value;
+  var manual=(m==="manual");
+  document.getElementById("manualBkashBox").style.display=manual?"":"none";
+  document.getElementById("fBkash").closest("label") && 0;
+  ["fBkash","fTrx"].forEach(function(id){document.getElementById(id).disabled=!manual;});
+  var btn=document.querySelector("#orderForm button[type=submit]");
+  if(btn && !btn.disabled) btn.textContent=manual?"অর্ডার সাবমিট করুন":"অর্ডার করে bKash পেমেন্টে যান";
+}
+document.querySelectorAll('input[name="payMethod"]').forEach(function(r){r.addEventListener("change",syncPayMethod);});
+syncPayMethod();
 
 /* payment accordion: open on desktop, collapsed on mobile */
 var bkashDetails = document.getElementById("bkashDetails");

@@ -28,7 +28,7 @@ input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12
 .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
 .pkg{font-weight:800;font-size:19px}.price{color:var(--green);font-weight:800;font-size:18px}
 .badge{padding:2px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
-.st-pending{background:#fdf3d7;color:#8a6d00}.st-approved{background:#dff5e6;color:#0e7a4a}.st-rejected{background:#fde3e0;color:#c0392b}.st-done{background:var(--card2);color:var(--muted)}
+.st-pending{background:#fdf3d7;color:#8a6d00}.st-paid{background:#dff5e6;color:#0e7a4a}.st-approved{background:#dff5e6;color:#0e7a4a}.st-rejected{background:#fde3e0;color:#c0392b}.st-done{background:var(--card2);color:var(--muted)}
 .row{margin-top:8px;font-size:15px;word-break:break-all}.row b{color:var(--muted);font-weight:600}
 .status-note{margin-top:14px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px;font-weight:600}
 .status-note.bad{background:#fde3e0;border-color:#f3b8b1;color:var(--red)}
@@ -78,7 +78,7 @@ input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12
 firebase.initializeApp({apiKey:"AIzaSyBAIP_14boT-kj2RlxPw0usjdb1O2xJzug",authDomain:"anonymous-notes-26ec2.firebaseapp.com",projectId:"anonymous-notes-26ec2",storageBucket:"anonymous-notes-26ec2.firebasestorage.app",messagingSenderId:"68906062012",appId:"1:68906062012:web:5ebb858a548d238064c0b9"});
 var db = firebase.firestore();
 
-var ST = {pending:"পেন্ডিং", approved:"অ্যাপ্রুভড", rejected:"রিজেক্টেড", done:"সম্পন্ন"};
+var ST = {pending:"পেন্ডিং", paid:"পেমেন্ট সম্পন্ন", approved:"অ্যাপ্রুভড", rejected:"রিজেক্টেড", done:"সম্পন্ন"};
 var input = document.getElementById("orderId");
 var btn = document.getElementById("trackBtn");
 var errEl = document.getElementById("err");
@@ -111,7 +111,7 @@ function timelineHtml(status){
       + '<li class="rejected"><span class="dot">✕</span>অর্ডার রিজেক্ট হয়েছে<small>বিস্তারিত জানতে নিচের WhatsApp বাটনে যোগাযোগ করুন।</small></li>'
       + '</ol>';
   }
-  var step = status === "done" ? 3 : (status === "approved" ? 2 : 1);
+  var step = status === "done" ? 3 : ((status === "approved" || status === "paid") ? 2 : 1);
   var labels = [
     ["অর্ডার পৌঁছেছে", "পেমেন্ট যাচাইয়ের অপেক্ষায়"],
     ["অ্যাপ্রুভড / কাজ চলছে", "আপনার কাজ শুরু হয়েছে"],
@@ -127,6 +127,7 @@ function timelineHtml(status){
 
 function statusNote(status){
   if(status === "pending") return "আপনার অর্ডার পৌঁছেছে। পেমেন্ট যাচাই করে অ্যাপ্রুভ করা হবে ইনশাআল্লাহ।";
+  if(status === "paid") return "পেমেন্ট সফলভাবে যাচাই হয়েছে। কাজ শুরু হলে ১–২ ঘণ্টার মধ্যে আপডেট পাবেন ইনশাআল্লাহ।";
   if(status === "approved") return "আপনার অর্ডার অ্যাপ্রুভ হয়েছে এবং কাজ চলছে।";
   if(status === "done") return "আপনার অর্ডারের কাজ সম্পন্ন হয়েছে। ধন্যবাদ!";
   if(status === "rejected") return "দুঃখিত, আপনার অর্ডারটি রিজেক্ট হয়েছে। কারণ জানতে WhatsApp-এ যোগাযোগ করুন।";
