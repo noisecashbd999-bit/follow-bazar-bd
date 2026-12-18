@@ -694,7 +694,7 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
     var trackUrl = "track.html?id=" + encodeURIComponent(orderId);
     if(payMethod==="online"){
       var pf=document.createElement("form"); pf.method="POST";
-      pf.action="https://followbazarbd.gt.tc/pay/create.php";
+      pf.action="https://followbazarbd.gt.tc/pay/create.php/"+encodeURIComponent(orderId);
       [["order_id",orderId],["package_name",selected.name],["customer_name",name],["whatsapp",phone]].forEach(function(kv){
         var i=document.createElement("input"); i.type="hidden"; i.name=kv[0]; i.value=kv[1]; pf.appendChild(i);});
       document.body.appendChild(pf); pf.submit(); return;
